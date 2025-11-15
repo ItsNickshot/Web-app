@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to the Main Menu!</h2>
+        <p>Hello, <span id="loggedInUsername">Guest</span>!</p>
+        <ul>
+            <li><a href="sendMessage.jsp">Send a Message</a></li>
+            <li><a href="createNewTopic.html">Create a New Topic</a></li>
+            <li><a href="#" id="logoutLink">Logout</a></li>
+        </ul>
+    </div>
+    <script>
+        // Simple client-side script to display username from session (if available)
+        // In a real application, you'd fetch this from a servlet to ensure server-side auth
+        document.addEventListener('DOMContentLoaded', () => {
+            const usernameSpan = document.getElementById('loggedInUsername');
+            const logoutLink = document.getElementById('logoutLink');
+
+            // This is a placeholder. A robust solution would involve fetching session data from the server.
+            // For now, let's assume the username is available if logged in.
+            // You might add a servlet endpoint like /GetUserInfoServlet that returns username if session exists.
+            fetch('/WebProject/GetUserInfoServlet') // Assuming a servlet to get user info
+                .then(response => response.json())
+                .then(data => {
+                    if (data.username) {
+                        usernameSpan.textContent = data.username;
+                    }
+                })
+                .catch(error => console.error('Error fetching user info:', error));
+
+            logoutLink.addEventListener('click', async (event) => {
+                event.preventDefault();
+                try {
+                    const response = await fetch('/WebProject/LogoutServlet', { method: 'POST' });
+                    if (response.ok) {
+                        window.location.href = 'login.html'; // Redirect to login page after logout
+                    } else {
+                        console.error('Logout failed.');
+                    }
+                } catch (error) {
+                    console.error('Error during logout:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

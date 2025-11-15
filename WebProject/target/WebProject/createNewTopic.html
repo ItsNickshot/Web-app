@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Topic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Create a New Topic</h2>
+        <form id="newTopicForm">
+            <div class="form-group">
+                <label for="topicName">Topic Name (max 100 chars):</label>
+                <input type="text" id="topicName" name="topicName" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label for="topicDescription">Description (max 256 chars):</label>
+                <textarea id="topicDescription" name="topicDescription" rows="5" maxlength="256"></textarea>
+            </div>
+            <button type="submit">Create Topic</button>
+            <p id="message" class="error-message"></p>
+        </form>
+        <p><a href="mainMenu.html">Back to Main Menu</a></p>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('newTopicForm');
+            const topicNameInput = document.getElementById('topicName');
+            const topicDescriptionInput = document.getElementById('topicDescription');
+            const messageDiv = document.getElementById('message');
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const name = topicNameInput.value.trim();
+                const description = topicDescriptionInput.value.trim();
+
+                messageDiv.textContent = '';
+                messageDiv.classList.remove('success-message', 'error-message');
+
+                if (!name) {
+                    messageDiv.textContent = 'Topic name cannot be empty.';
+                    messageDiv.classList.add('error-message');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/WebProject/NewTopicService', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            description: description
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        messageDiv.textContent = result.message;
+                        messageDiv.classList.add('success-message');
+                        form.reset(); // Clear form on success
+                    } else {
+                        messageDiv.textContent = result.message || 'Failed to create topic.';
+                        messageDiv.classList.add('error-message');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    messageDiv.textContent = 'An error occurred while creating the topic.';
+                    messageDiv.classList.add('error-message');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:20:04 +0300] "GET /WebProject/login.html HTTP/1.1" 200 974 http-nio-8080-exec-1 59
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:20:28 +0300] "POST /WebProject/LoginServlet HTTP/1.1" 401 56 http-nio-8080-exec-2 1875
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:20:28 +0300] "POST /WebProject/LoginServlet HTTP/1.1" 401 56 http-nio-8080-exec-3 269
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:20:59 +0300] "POST /WebProject/LoginServlet HTTP/1.1" 200 44 http-nio-8080-exec-4 47
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:20:59 +0300] "GET /WebProject/GetUserInfoServlet HTTP/1.1" 200 32 http-nio-8080-exec-5 8
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:28:03 +0300] "GET /WebProject/sendMessage.jsp HTTP/1.1" 200 4326 http-nio-8080-exec-8 1767
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:28:42 +0300] "POST /WebProject/SendMessageServlet HTTP/1.1" 200 71 http-nio-8080-exec-9 37
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:32:24 +0300] "GET /WebProject/GetUserInfoServlet HTTP/1.1" 200 32 http-nio-8080-exec-2 2
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:32:26 +0300] "GET /WebProject/createNewTopic.html HTTP/1.1" 304 - http-nio-8080-exec-3 3
+0:0:0:0:0:0:0:1 - - [28/Jun/2025:17:33:31 +0300] "POST /WebProject/NewTopicService HTTP/1.1" 200 75 http-nio-8080-exec-6 40
